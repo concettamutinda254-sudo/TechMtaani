@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechMtaani | Laptops and Accessories</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-20 site-header">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
+      <h1 class="logo mr-auto md:mr-4">TechMtaani<span>.</span></h1>
+      <div class="search order-last w-full md:order-none md:w-auto md:flex-1">
+        <input id="search-input" type="text" placeholder="Search laptops, chargers..." aria-label="Search laptops, chargers...">
+        <button id="clear-search" class="hidden" aria-label="Clear search">✕</button>
+        <button class="search-go" onclick="showResults()">Search</button>
+      </div>
+      <button id="account-btn" onclick="openAccount()" class="cart-btn">Sign in</button>
+      <button onclick="openCartDrawer()" class="cart-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 3h3l3 13h11l3-9H6"/></svg>
+        Cart <span id="cart-badge" class="hidden"></span>
+      </button>
+    </div>
+    <nav class="subnav"><div class="max-w-6xl mx-auto px-4"><button onclick="goCategory('Laptops')">Laptops</button><button onclick="goCategory('Chargers')">Chargers</button><button onclick="goCategory('Laptop Bags')">Laptop Bags</button><button onclick="goCategory('Accessories')">Accessories</button><a href="#finder-form" class="md:ml-auto">Find My Laptop</a><button onclick="showOrders()">My orders</button><a href="#contact">Contact Us</a></div></nav>
+  </header>
+
+  <section class="hero">
+    <div class="max-w-6xl mx-auto px-4 w-full">
+      <h2 class="hero-title">Work anywhere.<br>Pay less.</h2>
+      <p class="text-lg mt-4 mb-6 max-w-md">New and refurbished laptops from KSh 18,000, delivered across Kenya.</p>
+      <a href="#product-count" class="hero-cta">Shop all products</a>
+      <p class="font-semibold mt-8 mb-2">Or get a suggestion for your budget</p>
+      <div class="flex flex-wrap gap-2">
+        <button class="hero-pick" onclick="heroFind('study',35000)">Study, KSh 35,000</button>
+        <button class="hero-pick" onclick="heroFind('work',70000)">Work, KSh 70,000</button>
+        <button class="hero-pick" onclick="heroFind('power',130000)">Gaming, KSh 130,000</button>
+      </div>
+    </div>
+  </section>
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <section class="max-w-3xl mx-auto mb-10 bg-white border border-slate-200 rounded-2xl p-6 text-center">
+      <h2 class="text-xl font-bold">Find My Laptop</h2>
+      <p class="text-sm text-slate-500 mb-4">Tell us your budget and what you need it for.</p>
+      <form id="finder-form" class="flex flex-wrap gap-3 justify-center">
+        <select id="finder-use" aria-label="Main use" class="border rounded-lg px-3 py-2 bg-white"><option value="study">Study</option><option value="work">Work</option><option value="power">Design and gaming</option></select>
+        <input id="finder-budget" type="number" min="1" required placeholder="Budget (KSh)" aria-label="Budget in shillings" class="border rounded-lg px-3 py-2">
+        <button class="bg-slate-900 text-white rounded-full px-6 py-2 font-semibold">Find</button>
+      </form>
+      <div id="finder-result" class="text-sm mt-4" aria-live="polite"></div>
+    </section>
+    <div class="flex flex-wrap gap-2 mb-4">
+      <button class="category-btn px-4 py-2 rounded-full border text-sm bg-slate-900 text-white" data-category="All">All</button>
+      <button class="category-btn px-4 py-2 rounded-full border text-sm" data-category="Laptops">Laptops</button>
+      <button class="category-btn px-4 py-2 rounded-full border text-sm" data-category="Chargers">Chargers</button>
+      <button class="category-btn px-4 py-2 rounded-full border text-sm" data-category="Laptop Bags">Laptop Bags</button>
+      <button class="category-btn px-4 py-2 rounded-full border text-sm" data-category="Accessories">Accessories</button>
+    </div>
+    <div class="flex items-center justify-between mb-6">
+      <span id="product-count" class="text-sm text-slate-500"></span>
+      <select id="sort-select" aria-label="Sort products" class="border border-slate-200 rounded-lg px-3 py-2 text-sm bg-white">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="rating">Top rated</option>
+      </select>
+    </div>
+    <p id="empty-state" class="hidden text-center py-16 text-slate-500">No products match your search.</p>
+    <div id="product-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+  </main>
+  <section id="contact" class="contact">
+    <div class="max-w-6xl mx-auto px-4 py-14 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="contact-title">Not sure what to buy? Ask us.</h2>
+        <p class="mt-4 mb-6">Tell us what you need and your budget. We deliver across Kenya.</p>
+        <p class="font-semibold">Call +254 700 000 000</p>
+        <p class="font-semibold">Email hello@techmtaani.example</p>
+      </div>
+      <form class="contact-form" onsubmit="sendMessage(event)">
+        <label>Your name<input id="c-name" required></label>
+        <label>What is it about?<select id="c-topic"><option>Choosing a laptop</option><option>Finding the right charger</option><option>Delivery</option><option>Returns</option></select></label>
+        <label>Message<textarea id="c-message" rows="4" required></textarea></label>
+        <button>Write email</button>
+        <p class="text-xs text-slate-600">This opens your email app with the message ready to send.</p>
+      </form>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-wrap items-center justify-between gap-4">
+      <p class="logo">TechMtaani<span>.</span></p>
+      <div class="flex flex-wrap gap-5"><a class="social"><i class="fa-brands fa-instagram" aria-hidden="true"></i>Instagram</a><a class="social"><i class="fa-brands fa-facebook" aria-hidden="true"></i>Facebook</a><a class="social"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a></div>
+      <p>© 2026 TechMtaani. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="cart-overlay" onclick="closeCartDrawer()" class="hidden fixed inset-0 bg-black/40 z-30"></div>
+  <aside id="cart-drawer" class="translate-x-full fixed top-0 right-0 h-full w-full max-w-md bg-white z-40 flex flex-col p-5">
+    <div class="flex justify-between items-center mb-3">
+      <h2 class="text-lg font-bold">Your Cart</h2>
+      <button onclick="closeCartDrawer()" aria-label="Close cart">✕</button>
+    </div>
+    <p id="shipping-message" class="text-sm mb-2"></p>
+    <div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div id="shipping-progress-bar" class="h-full bg-emerald-500"></div></div>
+    <div id="cart-items" class="flex-1 overflow-y-auto"></div>
+    <div class="border-t pt-3 text-sm space-y-1">
+      <div class="flex gap-2">
+        <input id="promo-input" placeholder="Promo code" aria-label="Promo code" class="flex-1 border rounded-lg px-3 py-2">
+        <button onclick="applyPromoCode()" class="border rounded-lg px-4">Apply</button>
+      </div>
+      <p id="promo-feedback"></p>
+      <div class="flex justify-between"><span>Subtotal</span><span id="cart-subtotal"></span></div>
+      <div class="flex justify-between"><span>Shipping</span><span id="cart-shipping"></span></div>
+      <div id="discount-row" class="hidden flex justify-between text-emerald-600"><span>Discount</span><span id="cart-discount"></span></div>
+      <div class="flex justify-between font-bold text-base"><span>Total</span><span id="cart-total"></span></div>
+      <button onclick="handleCheckout()" class="w-full bg-slate-900 text-white rounded-full py-3 font-semibold">Checkout</button>
+    </div>
+  </aside>
+
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/50 overflow-y-auto p-4">
+    <div class="bg-white rounded-2xl max-w-3xl mx-auto p-5 grid md:grid-cols-2 gap-6">
+      <div id="modal-image-container" class="aspect-square rounded-xl overflow-hidden"></div>
+      <div class="space-y-3">
+        <div class="flex justify-between text-sm text-slate-500"><span id="modal-category"></span><button onclick="closeProductModal()" aria-label="Close">✕</button></div>
+        <h2 id="modal-title" class="text-xl font-bold"></h2>
+        <p id="modal-price" class="text-lg font-bold"></p>
+        <p id="modal-rating" class="text-sm"></p>
+        <p id="modal-description" class="text-sm text-slate-600"></p>
+        <p class="text-xs text-slate-500">Colour</p>
+        <div id="modal-colors" class="flex gap-2"></div>
+        <div id="modal-sizes" class="flex flex-wrap gap-2"></div>
+        <div class="flex items-center gap-4">
+          <button onclick="changeModalQty(-1)" class="border rounded px-3" aria-label="Less">−</button>
+          <span id="modal-qty">1</span>
+          <button onclick="changeModalQty(1)" class="border rounded px-3" aria-label="More">+</button>
+        </div>
+        <button onclick="addModalProductToCart()" class="w-full bg-slate-900 text-white rounded-full py-3 font-semibold">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="account-modal" class="hidden fixed inset-0 z-50 bg-black/50 overflow-y-auto p-4">
+    <form class="contact-form max-w-sm mx-auto" onsubmit="submitAccount(event)">
+      <div class="flex justify-between"><h2 id="account-title" class="text-xl font-bold"></h2><button type="button" class="plain" onclick="closeModal('account-modal')" aria-label="Close">✕</button></div>
+      <label id="name-field">Full name<input id="a-name" autocomplete="name"></label>
+      <label>Email<input id="a-email" type="email" required autocomplete="email"></label>
+      <label>Password (8 or more characters)<input id="a-password" type="password" minlength="8" required></label>
+      <p id="account-error" class="text-sm text-rose-600" role="alert"></p>
+      <button id="account-submit"></button>
+      <button type="button" id="account-switch" class="plain text-sm underline" onclick="showAccountForm(!registering)"></button>
+    </form>
+  </div>
+  <div id="pay-modal" class="hidden fixed inset-0 z-50 bg-black/50 overflow-y-auto p-4">
+    <form class="contact-form max-w-md mx-auto" onsubmit="reviewOrder(event)">
+      <div class="flex justify-between"><h2 class="text-xl font-bold">Checkout</h2><button type="button" class="plain" onclick="closeModal('pay-modal')" aria-label="Close">✕</button></div>
+      <label>Delivery town and address<input id="p-address" required autocomplete="street-address"></label>
+      <label>Phone number<input id="p-phone" type="tel" required pattern="(\+254|0)[17][0-9]{8}" placeholder="07XXXXXXXX"></label>
+      <label>Payment method<select id="p-method" onchange="showPayNote()"><option>M-Pesa</option><option>Card</option><option>Cash on delivery</option></select></label>
+      <p id="pay-note" class="text-sm text-slate-600"></p>
+      <p class="font-bold">Total: <span id="pay-total"></span></p>
+      <button>Review order</button>
+    </form>
+  </div>
+
+  <div id="step-modal" class="hidden fixed inset-0 z-50 bg-black/50 overflow-y-auto p-4">
+    <div class="contact-form max-w-md mx-auto">
+      <h2 id="step-title" class="text-xl font-bold"></h2>
+      <p id="step-body" class="text-sm whitespace-pre-line"></p>
+      <div id="step-actions" class="grid gap-2"></div>
+    </div>
+  </div>
+
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl p-8 text-center max-w-sm">
+      <h2 class="text-xl font-bold mb-2">Order received</h2>
+      <p class="text-sm mb-4">Order number: <strong id="order-number"></strong></p>
+      <p id="order-summary" class="text-sm mb-4"></p>
+      <button onclick="closeCheckoutModal()" class="bg-slate-900 text-white rounded-full px-6 py-2">Continue shopping</button>
+    </div>
+  </div>
+
+  <div id="toast" role="status" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-sm rounded-full px-5 py-3 shadow-lg whitespace-nowrap"></div>
+  <script src="javascript.js"></script>
+</body>
+</html>
