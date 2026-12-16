@@ -41,3 +41,18 @@ body { font-family: 'Inter', system-ui, sans-serif; }
 .social i { font-size: 1.5rem; color: #ffd23f; }
 .contact-form button.plain { background: none; padding: 0; font-weight: 600; }
 .contact-form label.hidden { display: none; }
+
+/* About us */
+.about { background: #fff; color: #0f172a; scroll-margin-top: 130px; }
+.about-kicker { color: #2430d8; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
+.about-title { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; color: #0b1050; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.05; margin: .5rem 0 1rem; max-width: 40rem; }
+.about-lead { max-width: 42rem; font-size: 1.05rem; color: #334155; }
+.about-grid { display: grid; gap: 1rem; margin: 2rem 0; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.about-card { background: #f1f5f9; border-radius: 1rem; padding: 1.25rem; border-top: 4px solid #ffd23f; }
+.about-card i { font-size: 1.6rem; color: #2f5597; margin-bottom: .6rem; }
+.about-card h3 { font-weight: 700; margin-bottom: .3rem; }
+.about-card p { font-size: .9rem; color: #475569; }
+.about-promise { background: #0b1050; color: #fff; border-radius: 1rem; padding: 1.5rem; }
+.about-promise h3 { color: #ffd23f; font-weight: 700; margin-bottom: .5rem; }
+.about-promise li { margin: .35rem 0; padding-left: 1.4rem; position: relative; }
+.about-promise li::before { content: "\2713"; color: #ffd23f; position: absolute; left: 0; }
